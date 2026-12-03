@@ -1,0 +1,1018 @@
+/* =====================================================================
+   Solitary Studios - main stylesheet
+   ---------------------------------------------------------------------
+   1.  Variables (colors, fonts, spacing)
+   2.  Base styles
+   3.  Layout helpers (container, sections)
+   4.  Buttons and links
+   5.  Header and navigation
+   6.  Hero and page banner
+   7.  Game cards
+   8.  Split layout (image + text)
+   9.  Game page (video, screenshots, lightbox)
+   10. Contact page
+   11. Partners
+   12. Footer
+   13. Popups (video modal)
+   14. Responsive (tablet and phone)
+   ===================================================================== */
+
+
+/* =========================== 1. Variables =========================== */
+:root {
+    /* Colors */
+    --color-bg: #0c0c0e;
+    --color-bg-alt: #141417;
+    --color-surface: #1b1b1f;
+    --color-border: #2a2a30;
+    --color-text: #ecebe8;
+    --color-text-muted: #a3a19c;
+    --color-accent: #c8102e;
+    --color-accent-hover: #e01a3a;
+    --color-light: #f4f2ee;
+    --color-success: #3fb27f;
+    --color-error: #ef5350;
+
+    /* Fonts */
+    --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
+    --font-body: 'Inter', Arial, sans-serif;
+
+    /* Spacing scale (use these instead of random numbers) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+
+    /* Other */
+    --radius: 8px;
+    --header-height: 72px;
+    --container-width: 1180px;
+    --transition: 0.2s ease;
+}
+
+
+/* =========================== 2. Base styles =========================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Sections you jump to with a #link stop below the fixed header */
+section[id] {
+    scroll-margin-top: var(--header-height);
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+}
+
+p {
+    margin: 0 0 var(--space-4);
+}
+
+a {
+    color: inherit;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================== 3. Layout helpers =========================== */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--space-5);
+}
+
+.section {
+    padding: var(--space-9) 0;
+}
+
+.section--dark {
+    background-color: var(--color-bg-alt);
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.section-header .section-title {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 32px;
+    text-transform: uppercase;
+}
+
+.section-title--center {
+    text-align: center;
+    margin-bottom: var(--space-7);
+}
+
+.eyebrow {
+    margin-bottom: var(--space-2);
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.empty-text {
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.rounded-image {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+}
+
+
+/* =========================== 4. Buttons and links =========================== */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 14px 26px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.button--primary {
+    background-color: var(--color-accent);
+    color: #fff;
+}
+
+.button--primary:hover {
+    background-color: var(--color-accent-hover);
+}
+
+.button--ghost {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+
+.button--ghost:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+}
+
+.button-row--center {
+    justify-content: center;
+}
+
+.text-link {
+    color: var(--color-text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--transition);
+}
+
+.text-link:hover {
+    color: var(--color-text);
+}
+
+
+/* =========================== 5. Header and navigation =========================== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--header-height);
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+    transition: background-color var(--transition);
+}
+
+.site-header.is-scrolled {
+    background-color: rgba(12, 12, 14, 0.96);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.header-logo img {
+    height: 56px;
+    width: auto;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--space-2) var(--space-4);
+    color: var(--color-text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+    color: #fff;
+}
+
+.nav-caret {
+    font-size: 10px;
+}
+
+/* Games dropdown */
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 280px;
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility var(--transition);
+}
+
+.nav-dropdown:hover .dropdown-panel,
+.nav-dropdown:focus-within .dropdown-panel {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dropdown-title {
+    margin-bottom: var(--space-2);
+    padding: 0 var(--space-3);
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.dropdown-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dropdown-list a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 6px;
+    color: var(--color-text);
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.dropdown-list a:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Hamburger button (hidden on desktop) */
+.menu-toggle {
+    display: none;
+    padding: var(--space-2);
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+/* =========================== 6. Hero and page banner =========================== */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 88vh;
+    padding: calc(var(--header-height) + var(--space-8)) 0 var(--space-9);
+    background-color: #000;
+    background-position: center;
+    background-size: cover;
+}
+
+/* Dark layer over the background picture so the text is easy to read */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, var(--color-bg) 0%, rgba(12, 12, 14, 0.2) 55%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 70%);
+}
+
+.hero--game {
+    min-height: 72vh;
+}
+
+.hero-content {
+    position: relative; /* sits above the dark layer */
+}
+
+.hero-eyebrow {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    max-width: 760px;
+    margin-bottom: var(--space-4);
+    font-size: 64px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero-text {
+    max-width: 560px;
+    margin: 0;
+    color: #d6d4cf;
+    font-size: 19px;
+}
+
+/* Smaller banner at the top of Games, Contact and Shop */
+.page-banner {
+    padding: calc(var(--header-height) + var(--space-8)) 0 var(--space-7);
+    background-color: var(--color-bg-alt);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.page-banner--tall {
+    display: flex;
+    align-items: center;
+    min-height: 80vh;
+    text-align: center;
+    border-bottom: none;
+}
+
+.page-banner--tall .page-text {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-title {
+    font-size: 52px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.page-text {
+    max-width: 600px;
+    color: var(--color-text-muted);
+    font-size: 18px;
+}
+
+
+/* =========================== 7. Game cards =========================== */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: transform var(--transition), border-color var(--transition);
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: #45454d;
+}
+
+.game-card-image {
+    aspect-ratio: 630 / 500; /* the size of an itch.io thumbnail */
+    overflow: hidden;
+    background-color: #000;
+}
+
+.game-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.game-card:hover .game-card-image img {
+    transform: scale(1.04);
+}
+
+.game-card-body {
+    padding: var(--space-5);
+}
+
+.game-card-title {
+    margin-bottom: var(--space-1);
+    font-size: 21px;
+    text-transform: uppercase;
+}
+
+.game-card-text {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 15px;
+}
+
+
+/* =========================== 8. Split layout (image + text) =========================== */
+.split {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-8);
+    align-items: center;
+}
+
+.split-text p {
+    color: #cfcdc8;
+    font-size: 17px;
+}
+
+.split-text .button {
+    margin-top: var(--space-3);
+}
+
+
+/* =========================== 9. Game page =========================== */
+.video-frame {
+    max-width: 960px;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: #000;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.video-frame video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+}
+
+.screenshot {
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+    border: none;
+    border-radius: 6px;
+    cursor: zoom-in;
+    aspect-ratio: 16 / 9;
+}
+
+.screenshot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.screenshot:hover img {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+/* Big screenshot popup */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    background-color: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox-image {
+    max-height: 85vh;
+    border-radius: 6px;
+}
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.lightbox-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-prev {
+    left: var(--space-5);
+}
+
+.lightbox-next {
+    right: var(--space-5);
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: var(--space-5);
+    left: 0;
+    right: 0;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =========================== 10. Contact page =========================== */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.card {
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.card--highlight {
+    border-color: rgba(200, 16, 46, 0.5);
+}
+
+.card-title {
+    margin-bottom: var(--space-4);
+    font-size: 22px;
+    text-transform: uppercase;
+}
+
+.card p {
+    color: #cfcdc8;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.detail-line {
+    margin-bottom: var(--space-2);
+}
+
+.detail-line span {
+    display: inline-block;
+    width: 90px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.detail-line a {
+    color: var(--color-text);
+}
+
+/* Form fields */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+.form-group {
+    margin-bottom: var(--space-5);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.optional {
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color var(--transition);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.hidden-field {
+    position: absolute;
+    left: -9999px;
+}
+
+.form-message {
+    display: none;
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-message.is-success {
+    background-color: rgba(63, 178, 127, 0.12);
+    color: var(--color-success);
+}
+
+.form-message.is-error {
+    background-color: rgba(239, 83, 80, 0.12);
+    color: var(--color-error);
+}
+
+
+/* =========================== 11. Partners =========================== */
+.partners {
+    background-color: var(--color-light);
+    color: #111;
+    padding: var(--space-8) 0;
+}
+
+.partners .section-title--center {
+    margin-bottom: var(--space-5);
+    font-size: 22px;
+    color: #555;
+}
+
+.partner-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5) var(--space-7);
+}
+
+.partner-logo {
+    width: 150px;
+    height: auto;
+    filter: grayscale(100%);
+    opacity: 0.75;
+    transition: filter var(--transition), opacity var(--transition);
+}
+
+.partner-logo:hover {
+    filter: none;
+    opacity: 1;
+}
+
+
+/* =========================== 12. Footer =========================== */
+.site-footer {
+    padding-top: var(--space-8);
+    background-color: #070708;
+    border-top: 1px solid var(--color-border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--space-6);
+}
+
+.footer-logo {
+    height: 64px;
+    width: auto;
+    margin-bottom: var(--space-3);
+    margin-left: -6px;
+}
+
+.footer-heading {
+    margin-bottom: var(--space-4);
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.footer-text {
+    color: #cfcdc8;
+    font-size: 15px;
+}
+
+.footer-icons {
+    display: flex;
+    gap: var(--space-4);
+}
+
+.footer-icons a {
+    color: #cfcdc8;
+    font-size: 20px;
+    transition: color var(--transition);
+}
+
+.footer-icons a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+/* =========================== 13. Popups =========================== */
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-7);
+    background-color: rgba(0, 0, 0, 0.92);
+}
+
+.video-modal.is-open {
+    display: flex;
+}
+
+.video-modal video {
+    width: 100%;
+    max-width: 1100px;
+    border-radius: 6px;
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-5);
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 40px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+
+/* =========================== 14. Responsive =========================== */
+
+/* Tablet */
+@media (max-width: 960px) {
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .screenshot-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .split,
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .split-media {
+        max-width: 480px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+}
+
+/* Phone */
+@media (max-width: 720px) {
+    :root {
+        --header-height: 64px;
+    }
+
+    .section {
+        padding: var(--space-8) 0;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .hero-title,
+    .page-title {
+        font-size: 38px;
+    }
+
+    .hero-text,
+    .page-text {
+        font-size: 17px;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .screenshot-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .card {
+        padding: var(--space-5);
+    }
+
+    .lightbox {
+        padding: var(--space-4);
+    }
+
+    .lightbox-arrow {
+        top: auto;
+        bottom: var(--space-4);
+        transform: none;
+    }
+
+    .header-logo img {
+        height: 48px;
+    }
+
+    /* The menu becomes a panel that drops down under the header */
+    .menu-toggle {
+        display: block;
+    }
+
+    .site-header {
+        background-color: rgba(12, 12, 14, 0.96);
+    }
+
+    .main-nav {
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: var(--space-3) var(--space-5) var(--space-5);
+        background-color: var(--color-bg);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .main-nav.is-open {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: var(--space-3) 0;
+        font-size: 17px;
+    }
+
+    /* On phones the game list is always shown under "Games" */
+    .dropdown-panel {
+        position: static;
+        width: auto;
+        padding: 0 0 var(--space-2) var(--space-4);
+        background: none;
+        border: none;
+        box-shadow: none;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .dropdown-title {
+        display: none;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

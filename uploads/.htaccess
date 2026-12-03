@@ -1,0 +1,5 @@
+# Never run PHP files that were uploaded
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
